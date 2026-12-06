@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Registration | HealthCare+</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef6ff;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #0756a5;
+            text-align: center;
+        }
+
+        .detail {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #0756a5;
+        }
+
+        .status {
+            color: #16803c;
+            font-weight: bold;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            background: #0756a5;
+            color: white;
+            padding: 12px;
+            margin-top: 20px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>HealthCare+</h1>
+    <h2>Digital Registration Details</h2>
+
+    <div class="detail">
+        <span class="label">Registration ID:</span>
+        <span th:text="${registration.id}"></span>
+    </div>
+
+    <div class="detail">
+        <span class="label">Patient Name:</span>
+        <span th:text="${registration.fullName}"></span>
+    </div>
+
+    <div class="detail">
+        <span class="label">Email:</span>
+        <span th:text="${registration.email}"></span>
+    </div>
+
+    <div class="detail">
+        <span class="label">Phone:</span>
+        <span th:text="${registration.phone}"></span>
+    </div>
+
+    <div class="detail">
+        <span class="label">Age:</span>
+        <span th:text="${registration.age}"></span>
+    </div>
+
+    <div class="detail">
+        <span class="label">Gender:</span>
+        <span th:text="${registration.gender}"></span>
+    </div>
+
+    <div class="detail">
+        <span class="label">Health Camp:</span>
+        <span th:text="${registration.campName}"></span>
+    </div>
+
+    <div class="detail">
+        <span class="label">Status:</span>
+        <span class="status" th:text="${registration.status}"></span>
+    </div>
+
+    <a href="/">Back to Home</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,346 @@
+```html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration | HealthCare+</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #eef5ff;
+            color: #183153;
+        }
+
+        header {
+            background: #0756a5;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h2 {
+            font-size: 23px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #languageSelect {
+            padding: 9px;
+            border-radius: 6px;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.09);
+        }
+
+        h1 {
+            text-align: center;
+            color: #0756a5;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #667788;
+            margin-bottom: 25px;
+        }
+
+        .success {
+            background: #d8f5df;
+            color: #17652c;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd8e8;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #7db8f5;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #0756a5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #03417e;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #667788;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+            }
+
+            .container {
+                margin: 20px 12px;
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>HealthCare+</h2>
+
+    <nav>
+        <a href="/" data-i18n="home">Home</a>
+        <a href="/camps" data-i18n="camps">Explore Camps</a>
+        <a href="/admin" data-i18n="admin">Admin</a>
+
+        <select id="languageSelect" onchange="changeLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="hi">हिन्दी</option>
+        </select>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h1 data-i18n="heading">Patient Registration</h1>
+
+    <p class="subtitle" data-i18n="subtitle">
+        Register for your preferred health camp
+    </p>
+
+    <div class="success" th:if="${param.success}"
+         data-i18n="success">
+        Registration successful!
+    </div>
+
+    <form action="/register" method="post">
+
+        <label data-i18n="name">Full Name</label>
+        <input type="text" name="fullName"
+               required minlength="3" maxlength="60"
+               pattern="[\p{L} ]+"
+               data-i18n-placeholder="namePlaceholder"
+               placeholder="Enter your full name">
+
+        <label data-i18n="email">Email Address</label>
+        <input type="email" name="email"
+               required maxlength="100"
+               data-i18n-placeholder="emailPlaceholder"
+               placeholder="Enter your email">
+
+        <label data-i18n="phone">Phone Number</label>
+        <input type="tel" name="phone"
+               required pattern="[6-9][0-9]{9}"
+               maxlength="10"
+               data-i18n-placeholder="phonePlaceholder"
+               placeholder="Enter 10-digit phone number">
+
+        <label data-i18n="age">Age</label>
+        <input type="number" name="age"
+               required min="1" max="120"
+               data-i18n-placeholder="agePlaceholder"
+               placeholder="Enter your age">
+
+        <label data-i18n="gender">Gender</label>
+        <select name="gender" required>
+            <option value="" data-i18n="selectGender">Select Gender</option>
+            <option value="Male" data-i18n="male">Male</option>
+            <option value="Female" data-i18n="female">Female</option>
+            <option value="Other" data-i18n="other">Other</option>
+        </select>
+
+        <label data-i18n="camp">Select Health Camp</label>
+        <select name="campName" required>
+            <option value="" data-i18n="selectCamp">Select a Camp</option>
+            <option value="General Health Checkup" data-i18n="general">General Health Checkup</option>
+            <option value="Eye Checkup Camp" data-i18n="eye">Eye Checkup Camp</option>
+            <option value="Blood Donation Camp" data-i18n="blood">Blood Donation Camp</option>
+        </select>
+
+        <button type="submit" data-i18n="submit">Register Now</button>
+
+    </form>
+</div>
+
+<footer data-i18n="footer">
+    © 2026 HealthCare+ | Your Health, Our Priority
+</footer>
+
+<script>
+const translations = {
+    en: {
+        home: "Home",
+        camps: "Explore Camps",
+        admin: "Admin",
+        heading: "Patient Registration",
+        subtitle: "Register for your preferred health camp",
+        success: "Registration successful!",
+        name: "Full Name",
+        namePlaceholder: "Enter your full name",
+        email: "Email Address",
+        emailPlaceholder: "Enter your email",
+        phone: "Phone Number",
+        phonePlaceholder: "Enter 10-digit phone number",
+        age: "Age",
+        agePlaceholder: "Enter your age",
+        gender: "Gender",
+        selectGender: "Select Gender",
+        male: "Male",
+        female: "Female",
+        other: "Other",
+        camp: "Select Health Camp",
+        selectCamp: "Select a Camp",
+        general: "General Health Checkup",
+        eye: "Eye Checkup Camp",
+        blood: "Blood Donation Camp",
+        submit: "Register Now",
+        footer: "© 2026 HealthCare+ | Your Health, Our Priority"
+    },
+
+    kn: {
+        home: "ಮುಖಪುಟ",
+        camps: "ಆರೋಗ್ಯ ಶಿಬಿರಗಳು",
+        admin: "ನಿರ್ವಾಹಕರು",
+        heading: "ರೋಗಿಯ ನೋಂದಣಿ",
+        subtitle: "ನಿಮ್ಮ ಇಷ್ಟದ ಆರೋಗ್ಯ ಶಿಬಿರಕ್ಕೆ ನೋಂದಾಯಿಸಿ",
+        success: "ನೋಂದಣಿ ಯಶಸ್ವಿಯಾಗಿದೆ!",
+        name: "ಪೂರ್ಣ ಹೆಸರು",
+        namePlaceholder: "ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
+        email: "ಇಮೇಲ್ ವಿಳಾಸ",
+        emailPlaceholder: "ನಿಮ್ಮ ಇಮೇಲ್ ನಮೂದಿಸಿ",
+        phone: "ದೂರವಾಣಿ ಸಂಖ್ಯೆ",
+        phonePlaceholder: "10 ಅಂಕಿಯ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ",
+        age: "ವಯಸ್ಸು",
+        agePlaceholder: "ನಿಮ್ಮ ವಯಸ್ಸನ್ನು ನಮೂದಿಸಿ",
+        gender: "ಲಿಂಗ",
+        selectGender: "ಲಿಂಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+        male: "ಪುರುಷ",
+        female: "ಮಹಿಳೆ",
+        other: "ಇತರೆ",
+        camp: "ಆರೋಗ್ಯ ಶಿಬಿರವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+        selectCamp: "ಶಿಬಿರವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+        general: "ಸಾಮಾನ್ಯ ಆರೋಗ್ಯ ತಪಾಸಣೆ",
+        eye: "ಕಣ್ಣಿನ ತಪಾಸಣೆ ಶಿಬಿರ",
+        blood: "ರಕ್ತದಾನ ಶಿಬಿರ",
+        submit: "ಈಗ ನೋಂದಾಯಿಸಿ",
+        footer: "© 2026 HealthCare+ | ನಿಮ್ಮ ಆರೋಗ್ಯ ನಮ್ಮ ಆದ್ಯತೆ"
+    },
+
+    hi: {
+        home: "होम",
+        camps: "स्वास्थ्य शिविर",
+        admin: "एडमिन",
+        heading: "रोगी पंजीकरण",
+        subtitle: "अपने पसंदीदा स्वास्थ्य शिविर के लिए पंजीकरण करें",
+        success: "पंजीकरण सफल हुआ!",
+        name: "पूरा नाम",
+        namePlaceholder: "अपना पूरा नाम दर्ज करें",
+        email: "ईमेल पता",
+        emailPlaceholder: "अपना ईमेल दर्ज करें",
+        phone: "फोन नंबर",
+        phonePlaceholder: "10 अंकों का फोन नंबर दर्ज करें",
+        age: "आयु",
+        agePlaceholder: "अपनी आयु दर्ज करें",
+        gender: "लिंग",
+        selectGender: "लिंग चुनें",
+        male: "पुरुष",
+        female: "महिला",
+        other: "अन्य",
+        camp: "स्वास्थ्य शिविर चुनें",
+        selectCamp: "एक शिविर चुनें",
+        general: "सामान्य स्वास्थ्य जांच",
+        eye: "आंखों की जांच शिविर",
+        blood: "रक्तदान शिविर",
+        submit: "अभी पंजीकरण करें",
+        footer: "© 2026 HealthCare+ | आपका स्वास्थ्य हमारी प्राथमिकता"
+    }
+};
+
+function changeLanguage(language) {
+    const selected = translations[language] || translations.en;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.getAttribute("data-i18n");
+        if (selected[key]) {
+            element.textContent = selected[key];
+        }
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+        const key = element.getAttribute("data-i18n-placeholder");
+        if (selected[key]) {
+            element.placeholder = selected[key];
+        }
+    });
+
+    localStorage.setItem("selectedLanguage", language);
+    document.documentElement.lang = language;
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    const savedLanguage = localStorage.getItem("selectedLanguage") || "en";
+    document.getElementById("languageSelect").value = savedLanguage;
+    changeLanguage(savedLanguage);
+});
+</script>
+
+</body>
+</html>
+```

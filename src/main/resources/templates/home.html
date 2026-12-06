@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WellNest | Community Health Camps</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#f5f9ff;color:#263445}
+header{background:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,0.07);position:sticky;top:0;z-index:100}
+.logo{font-size:25px;font-weight:bold;color:#0878c9}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:20px}
+nav a{text-decoration:none;color:#263445;font-size:15px;font-weight:600}
+nav a:hover{color:#0878c9}
+.language-select{padding:9px 12px;border:1px solid #0878c9;border-radius:6px;color:#075b9b;background:white;font-weight:bold;cursor:pointer}
+.hero{min-height:490px;padding:90px 8%;display:flex;align-items:center;background:linear-gradient(120deg,#e3f3ff,#f5faff)}
+.hero-content{max-width:650px}
+.hero h1{font-size:46px;color:#075b9b;line-height:1.25;margin-bottom:20px}
+.hero p{font-size:18px;line-height:1.8;color:#536477;margin-bottom:30px}
+.btn{display:inline-block;background:#0878c9;color:white;padding:14px 25px;border-radius:7px;text-decoration:none;font-weight:bold;margin-right:10px;margin-bottom:10px;transition:0.3s}
+.btn:hover{background:#055b9b;transform:translateY(-2px)}
+.btn-outline{background:white;color:#0878c9;border:2px solid #0878c9}
+.btn-outline:hover{color:white}
+section{padding:65px 7%}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{font-size:32px;color:#075b9b;margin-bottom:12px}
+.section-title p{color:#657589;font-size:16px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.service-card{background:white;border-radius:12px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,0.07);transition:0.3s;padding:35px 20px;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.service-card:hover{transform:translateY(-7px);box-shadow:0 8px 24px rgba(0,0,0,0.12)}
+.service-card h3{color:#075b9b;font-size:20px;margin-bottom:12px}
+.service-card p{color:#657589;font-size:14px;line-height:1.7}
+.about{background:#eaf5ff;text-align:center}
+.about-content{max-width:850px;margin:auto}
+.about h2{color:#075b9b;font-size:32px;margin-bottom:20px}
+.about p{color:#536477;font-size:16px;line-height:1.9}
+.cta{background:#0878c9;color:white;text-align:center}
+.cta h2{font-size:30px;margin-bottom:15px}
+.cta p{margin-bottom:25px;line-height:1.7}
+.cta .btn{background:white;color:#0878c9}
+.cta .btn:hover{background:#eaf5ff}
+footer{background:#073b63;color:white;text-align:center;padding:25px;font-size:14px;line-height:1.8}
+
+@media(max-width:850px){
+.services{grid-template-columns:repeat(2,1fr)}
+.hero h1{font-size:36px}
+}
+@media(max-width:600px){
+header{flex-direction:column;gap:15px}
+nav{justify-content:center;gap:12px}
+nav a{font-size:13px}
+.hero{padding:65px 7%;min-height:400px}
+.hero h1{font-size:32px}
+.hero p{font-size:16px}
+.services{grid-template-columns:1fr}
+section{padding:50px 6%}
+.section-title h2{font-size:27px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">WellNest</div>
+
+<nav>
+<a href="/" data-i18n="home">Home</a>
+<a href="#services" data-i18n="healthCamps">Health Camps</a>
+<a href="/camps" data-i18n="explore">Explore Camps</a>
+<a href="#about" data-i18n="about">About Us</a>
+<a href="/register" data-i18n="register">Register</a>
+<a href="/admin">Admin</a>
+
+<select id="languageSelect" class="language-select"
+aria-label="Select language" onchange="changeLanguage(this.value)">
+<option value="en">English</option>
+<option value="kn">ಕನ್ನಡ</option>
+<option value="hi">हिन्दी</option>
+</select>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+
+<h1 data-i18n="heroTitle">Building Healthier Communities.</h1>
+
+<p data-i18n="heroDescription">
+Welcome! Your health is our priority.
+Join our community health camps and access
+healthcare services, medical consultations
+and wellness programs.
+</p>
+
+<a href="/register" class="btn" data-i18n="registerNow">
+Register Now
+</a>
+
+<a href="/camps" class="btn btn-outline" data-i18n="exploreCamps">
+Explore Health Camps
+</a>
+
+</div>
+</section>
+
+<section id="services">
+
+<div class="section-title">
+<h2 data-i18n="campTitle">Our Health Camps</h2>
+<p data-i18n="campDescription">
+Join our community health initiatives
+and take care of your health.
+</p>
+</div>
+
+<div class="services">
+
+<div class="service-card">
+<h3 data-i18n="bloodTitle">🩸 Blood Donation Camp</h3>
+<p data-i18n="bloodDescription">
+Donate blood and help save lives in your community.
+</p>
+</div>
+
+<div class="service-card">
+<h3 data-i18n="eyeTitle">👁️ Eye Checkup Camp</h3>
+<p data-i18n="eyeDescription">
+Get your eyes examined and receive basic eye care guidance.
+</p>
+</div>
+
+<div class="service-card">
+<h3 data-i18n="generalTitle">🩺 General Health Checkup</h3>
+<p data-i18n="generalDescription">
+Get basic health examinations and monitor your overall well-being.
+</p>
+</div>
+
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="about-content">
+
+<h2 data-i18n="aboutTitle">About Our Mission</h2>
+
+<p data-i18n="aboutDescription">
+Smart Community Health Camp Management System aims to make healthcare services more accessible to everyone. Our platform helps people discover health camps, register for medical services and participate in wellness programs.
+
+We believe that everyone deserves access to quality healthcare and a healthier community.
+</p>
+
+</div>
+</section>
+
+<section class="cta">
+
+<h2 data-i18n="ctaTitle">Your Health Matters!</h2>
+
+<p data-i18n="ctaDescription">
+Take the first step towards a healthier life.
+Register for our upcoming community health camps.
+</p>
+
+<a href="/register" class="btn" data-i18n="ctaButton">
+Register for a Health Camp
+</a>
+
+</section>
+
+<footer>
+<p data-i18n="footerTitle">
+© 2026 WellNest | Smart Community Health Camp Management System
+</p>
+
+<p data-i18n="footerDescription">
+Building Healthier Communities.
+</p>
+</footer>
+
+<script>
+
+const translations = {
+
+en:{
+home:"Home",
+healthCamps:"Health Camps",
+explore:"Explore Camps",
+about:"About Us",
+register:"Register",
+
+heroTitle:"Building Healthier Communities.",
+heroDescription:"Welcome! Your health is our priority. Join our community health camps and access healthcare services, medical consultations and wellness programs.",
+registerNow:"Register Now",
+exploreCamps:"Explore Health Camps",
+
+campTitle:"Our Health Camps",
+campDescription:"Join our community health initiatives and take care of your health.",
+
+bloodTitle:"🩸 Blood Donation Camp",
+bloodDescription:"Donate blood and help save lives in your community.",
+
+eyeTitle:"👁️ Eye Checkup Camp",
+eyeDescription:"Get your eyes examined and receive basic eye care guidance.",
+
+generalTitle:"🩺 General Health Checkup",
+generalDescription:"Get basic health examinations and monitor your overall well-being.",
+
+aboutTitle:"About Our Mission",
+aboutDescription:"Smart Community Health Camp Management System aims to make healthcare services more accessible to everyone. Our platform helps people discover health camps, register for medical services and participate in wellness programs. We believe that everyone deserves access to quality healthcare and a healthier community.",
+
+ctaTitle:"Your Health Matters!",
+ctaDescription:"Take the first step towards a healthier life. Register for our upcoming community health camps.",
+ctaButton:"Register for a Health Camp",
+
+footerTitle:"© 2026 WellNest | Smart Community Health Camp Management System",
+footerDescription:"Building Healthier Communities."
+},
+
+kn:{
+home:"ಮುಖಪುಟ",
+healthCamps:"ಆರೋಗ್ಯ ಶಿಬಿರಗಳು",
+explore:"ಶಿಬಿರಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
+about:"ನಮ್ಮ ಬಗ್ಗೆ",
+register:"ನೋಂದಣಿ",
+
+heroTitle:"ಆರೋಗ್ಯಕರ ಸಮುದಾಯಗಳನ್ನು ನಿರ್ಮಿಸುವುದು.",
+heroDescription:"ಸ್ವಾಗತ! ನಿಮ್ಮ ಆರೋಗ್ಯವೇ ನಮ್ಮ ಆದ್ಯತೆ. ನಮ್ಮ ಆರೋಗ್ಯ ಶಿಬಿರಗಳಲ್ಲಿ ಭಾಗವಹಿಸಿ ಮತ್ತು ವೈದ್ಯಕೀಯ ಸೇವೆ ಹಾಗೂ ಆರೋಗ್ಯ ಸಲಹೆಗಳನ್ನು ಪಡೆಯಿರಿ.",
+registerNow:"ಈಗ ನೋಂದಾಯಿಸಿ",
+exploreCamps:"ಆರೋಗ್ಯ ಶಿಬಿರಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
+
+campTitle:"ನಮ್ಮ ಆರೋಗ್ಯ ಶಿಬಿರಗಳು",
+campDescription:"ನಮ್ಮ ಆರೋಗ್ಯ ಕಾರ್ಯಕ್ರಮಗಳಲ್ಲಿ ಭಾಗವಹಿಸಿ ನಿಮ್ಮ ಆರೋಗ್ಯವನ್ನು ಕಾಪಾಡಿಕೊಳ್ಳಿ.",
+
+bloodTitle:"🩸 ರಕ್ತದಾನ ಶಿಬಿರ",
+bloodDescription:"ರಕ್ತದಾನ ಮಾಡಿ ಮತ್ತು ನಿಮ್ಮ ಸಮುದಾಯದ ಜೀವಗಳನ್ನು ಉಳಿಸಲು ಸಹಾಯ ಮಾಡಿ.",
+
+eyeTitle:"👁️ ಕಣ್ಣಿನ ತಪಾಸಣೆ ಶಿಬಿರ",
+eyeDescription:"ಕಣ್ಣಿನ ಪರೀಕ್ಷೆ ಮಾಡಿಸಿ ಮತ್ತು ಅಗತ್ಯ ಕಣ್ಣಿನ ಆರೈಕೆ ಸಲಹೆಗಳನ್ನು ಪಡೆಯಿರಿ.",
+
+generalTitle:"🩺 ಸಾಮಾನ್ಯ ಆರೋಗ್ಯ ತಪಾಸಣೆ",
+generalDescription:"ಮೂಲಭೂತ ಆರೋಗ್ಯ ತಪಾಸಣೆ ಮಾಡಿಸಿ ಮತ್ತು ನಿಮ್ಮ ಆರೋಗ್ಯವನ್ನು ಗಮನದಲ್ಲಿಡಿ.",
+
+aboutTitle:"ನಮ್ಮ ಉದ್ದೇಶದ ಬಗ್ಗೆ",
+aboutDescription:"ಸ್ಮಾರ್ಟ್ ಸಮುದಾಯ ಆರೋಗ್ಯ ಶಿಬಿರ ನಿರ್ವಹಣಾ ವ್ಯವಸ್ಥೆಯು ಎಲ್ಲರಿಗೂ ಆರೋಗ್ಯ ಸೇವೆಗಳನ್ನು ಸುಲಭವಾಗಿ ತಲುಪಿಸುವ ಗುರಿಯನ್ನು ಹೊಂದಿದೆ. ನಮ್ಮ ವೇದಿಕೆಯ ಮೂಲಕ ಜನರು ಆರೋಗ್ಯ ಶಿಬಿರಗಳನ್ನು ಹುಡುಕಬಹುದು, ವೈದ್ಯಕೀಯ ಸೇವೆಗಳಿಗೆ ನೋಂದಾಯಿಸಬಹುದು ಮತ್ತು ಆರೋಗ್ಯ ಕಾರ್ಯಕ್ರಮಗಳಲ್ಲಿ ಭಾಗವಹಿಸಬಹುದು. ಪ್ರತಿಯೊಬ್ಬರಿಗೂ ಉತ್ತಮ ಆರೋಗ್ಯ ಸೇವೆ ದೊರೆಯಬೇಕು ಎಂಬುದು ನಮ್ಮ ನಂಬಿಕೆ.",
+
+ctaTitle:"ನಿಮ್ಮ ಆರೋಗ್ಯ ಮುಖ್ಯ!",
+ctaDescription:"ಆರೋಗ್ಯಕರ ಜೀವನದತ್ತ ಮೊದಲ ಹೆಜ್ಜೆ ಇಡಿ. ನಮ್ಮ ಮುಂಬರುವ ಆರೋಗ್ಯ ಶಿಬಿರಗಳಿಗೆ ನೋಂದಾಯಿಸಿ.",
+ctaButton:"ಆರೋಗ್ಯ ಶಿಬಿರಕ್ಕೆ ನೋಂದಾಯಿಸಿ",
+
+footerTitle:"© 2026 WellNest | ಸ್ಮಾರ್ಟ್ ಸಮುದಾಯ ಆರೋಗ್ಯ ಶಿಬಿರ ನಿರ್ವಹಣಾ ವ್ಯವಸ್ಥೆ",
+footerDescription:"ಆರೋಗ್ಯಕರ ಸಮುದಾಯಗಳನ್ನು ನಿರ್ಮಿಸುವುದು."
+},
+
+hi:{
+home:"होम",
+healthCamps:"स्वास्थ्य शिविर",
+explore:"शिविर देखें",
+about:"हमारे बारे में",
+register:"पंजीकरण",
+
+heroTitle:"स्वस्थ समुदायों का निर्माण।",
+heroDescription:"स्वागत है! आपका स्वास्थ्य हमारी प्राथमिकता है। हमारे सामुदायिक स्वास्थ्य शिविरों में शामिल हों और चिकित्सा सेवाओं तथा स्वास्थ्य परामर्श का लाभ उठाएं।",
+registerNow:"अभी पंजीकरण करें",
+exploreCamps:"स्वास्थ्य शिविर देखें",
+
+campTitle:"हमारे स्वास्थ्य शिविर",
+campDescription:"हमारे सामुदायिक स्वास्थ्य कार्यक्रमों में शामिल हों और अपने स्वास्थ्य का ध्यान रखें।",
+
+bloodTitle:"🩸 रक्तदान शिविर",
+bloodDescription:"रक्तदान करें और अपने समुदाय में लोगों की जान बचाने में मदद करें।",
+
+eyeTitle:"👁️ आंखों की जांच शिविर",
+eyeDescription:"अपनी आंखों की जांच करवाएं और आंखों की देखभाल के लिए सलाह प्राप्त करें।",
+
+generalTitle:"🩺 सामान्य स्वास्थ्य जांच",
+generalDescription:"बुनियादी स्वास्थ्य जांच करवाएं और अपने संपूर्ण स्वास्थ्य का ध्यान रखें।",
+
+aboutTitle:"हमारे उद्देश्य के बारे में",
+aboutDescription:"स्मार्ट कम्युनिटी हेल्थ कैंप मैनेजमेंट सिस्टम का उद्देश्य सभी के लिए स्वास्थ्य सेवाओं को अधिक सुलभ बनाना है। हमारा प्लेटफॉर्म लोगों को स्वास्थ्य शिविर खोजने, चिकित्सा सेवाओं के लिए पंजीकरण करने और स्वास्थ्य कार्यक्रमों में भाग लेने में मदद करता है। हमारा मानना है कि हर व्यक्ति को बेहतर स्वास्थ्य सेवाएं मिलनी चाहिए।",
+
+ctaTitle:"आपका स्वास्थ्य महत्वपूर्ण है!",
+ctaDescription:"स्वस्थ जीवन की ओर पहला कदम उठाएं। हमारे आगामी सामुदायिक स्वास्थ्य शिविरों के लिए पंजीकरण करें।",
+ctaButton:"स्वास्थ्य शिविर के लिए पंजीकरण करें",
+
+footerTitle:"© 2026 WellNest | स्मार्ट कम्युनिटी हेल्थ कैंप मैनेजमेंट सिस्टम",
+footerDescription:"स्वस्थ समुदायों का निर्माण।"
+}
+
+};
+
+function changeLanguage(language){
+
+const selectedLanguage=translations[language];
+
+if(!selectedLanguage){
+return;
+}
+
+document.querySelectorAll("[data-i18n]").forEach(element=>{
+
+const key=element.getAttribute("data-i18n");
+
+if(selectedLanguage[key]){
+element.textContent=selectedLanguage[key];
+}
+
+});
+
+document.documentElement.lang=language;
+localStorage.setItem("selectedLanguage",language);
+
+}
+
+window.addEventListener("DOMContentLoaded",function(){
+
+const savedLanguage=localStorage.getItem("selectedLanguage") || "en";
+
+document.getElementById("languageSelect").value=savedLanguage;
+
+changeLanguage(savedLanguage);
+
+});
+
+</script>
+
+</body>
+</html>

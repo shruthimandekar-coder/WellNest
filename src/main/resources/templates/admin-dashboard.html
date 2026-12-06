@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Smart Health Camp</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #1e40af;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        .logout-btn {
+            background: white;
+            color: #1e40af;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #dbeafe;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            border-left: 5px solid #2563eb;
+        }
+
+        .stat-card h3 {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card p {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1e40af;
+        }
+
+        .table-section {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .table-section h2 {
+            color: #1e40af;
+            margin-bottom: 18px;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin-bottom: 18px;
+            font-size: 15px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        th, td {
+            padding: 13px 10px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        th {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        select {
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+        }
+
+        button {
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .update-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .update-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #64748b;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 20px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .table-section {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Smart Health Camp - Admin Dashboard</h1>
+    <a href="/admin" class="logout-btn">Logout</a>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Welcome, Admin!</h2>
+        <p>Manage patient registrations and health camp applications.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Total Registrations</h3>
+            <p th:text="${totalCount}">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Approved</h3>
+            <p th:text="${approvedCount}">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending</h3>
+            <p th:text="${pendingCount}">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Rejected</h3>
+            <p th:text="${rejectedCount}">0</p>
+        </div>
+
+    </div>
+
+    <div class="table-section">
+
+        <h2>Patient Registrations</h2>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by patient name..."
+            onkeyup="searchPatients()">
+
+        <div class="table-wrapper">
+
+            <table id="patientTable">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Health Camp</th>
+                        <th>Status</th>
+                        <th>Update</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="patient : ${registrations}">
+
+                        <td th:text="${patient.id}"></td>
+                        <td th:text="${patient.fullName}"></td>
+                        <td th:text="${patient.email}"></td>
+                        <td th:text="${patient.phone}"></td>
+                        <td th:text="${patient.age}"></td>
+                        <td th:text="${patient.gender}"></td>
+                        <td th:text="${patient.campName}"></td>
+
+                        <td>
+                            <span th:text="${patient.status}"></span>
+                        </td>
+
+                        <td>
+                            <form action="/admin/update-status" method="post">
+
+                                <input type="hidden"
+                                       name="id"
+                                       th:value="${patient.id}">
+
+                                <select name="status">
+                                    <option value="Pending"
+                                            th:selected="${patient.status == 'Pending'}">
+                                        Pending
+                                    </option>
+
+                                    <option value="Approved"
+                                            th:selected="${patient.status == 'Approved'}">
+                                        Approved
+                                    </option>
+
+                                    <option value="Rejected"
+                                            th:selected="${patient.status == 'Rejected'}">
+                                        Rejected
+                                    </option>
+                                </select>
+
+                                <button type="submit" class="update-btn">
+                                    Update
+                                </button>
+
+                            </form>
+                        </td>
+
+                        <td>
+                            <form action="/admin/delete-patient"
+                                  method="post"
+                                  onsubmit="return confirm('Are you sure you want to delete this registration?');">
+
+                                <input type="hidden"
+                                       name="id"
+                                       th:value="${patient.id}">
+
+                                <button type="submit" class="delete-btn">
+                                    Delete
+                                </button>
+
+                            </form>
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(registrations)}">
+                        <td colspan="10" class="empty-message">
+                            No patient registrations found.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Smart Community Health Camp Management System</p>
+</footer>
+
+<script>
+    function searchPatients() {
+        let input = document.getElementById("searchInput");
+        let filter = input.value.toLowerCase();
+        let table = document.getElementById("patientTable");
+        let rows = table.getElementsByTagName("tr");
+
+        for (let i = 1; i < rows.length; i++) {
+            let nameCell = rows[i].cells[1];
+
+            if (nameCell) {
+                let name = nameCell.textContent.toLowerCase();
+
+                rows[i].style.display =
+                    name.includes(filter) ? "" : "none";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Health Camps | HealthCare+</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f9ff;color:#263445}
+header{background:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.logo{color:#0878c9;font-size:25px;font-weight:bold}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:15px}
+nav a{text-decoration:none;color:#263445;font-weight:bold}
+nav a:hover{color:#0878c9}
+.language-select{padding:9px;border:1px solid #0878c9;border-radius:6px;color:#075b9b;background:white}
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(120deg,#dcefff,#f4faff)}
+.hero h1{color:#075b9b;font-size:38px;margin-bottom:15px}
+.hero p{color:#657589;font-size:17px;line-height:1.7}
+.section-title{text-align:center;padding:45px 15px 30px}
+.section-title h2{color:#075b9b;font-size:30px;margin-bottom:12px}
+.section-title p{color:#657589}
+.camp-container{padding:10px 7% 65px;display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.camp-card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.08);transition:.3s;text-align:center;padding-bottom:25px}
+.camp-card:hover{transform:translateY(-6px);box-shadow:0 8px 24px rgba(0,0,0,.13)}
+.camp-card img{width:100%;height:210px;object-fit:cover;display:block}
+.camp-card h3{color:#075b9b;margin:20px 12px 10px;font-size:20px}
+.camp-card p{color:#657589;line-height:1.6;font-size:14px;padding:0 20px;min-height:65px}
+.btn{display:inline-block;background:#0878c9;color:white;text-decoration:none;padding:12px 24px;border-radius:6px;margin-top:15px;font-weight:bold}
+.btn:hover{background:#055b9b}
+footer{background:#073b63;color:white;text-align:center;padding:25px;line-height:1.8}
+@media(max-width:850px){.camp-container{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){header{flex-direction:column;gap:15px}nav{justify-content:center}.camp-container{grid-template-columns:1fr}.hero h1{font-size:30px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">HealthCare+</div>
+<nav>
+<a href="/" data-i18n="home">Home</a>
+<a href="/camps" data-i18n="camps">Health Camps</a>
+<a href="/register" data-i18n="register">Register</a>
+<a href="/admin" data-i18n="admin">Admin</a>
+
+<select id="languageSelect" class="language-select" aria-label="Select language" onchange="changeLanguage(this.value)">
+<option value="en">English</option>
+<option value="kn">ಕನ್ನಡ</option>
+<option value="hi">हिन्दी</option>
+</select>
+</nav>
+</header>
+
+<div class="hero">
+<h1 data-i18n="heading">Explore Our Health Camps</h1>
+<p data-i18n="intro">Discover healthcare services and wellness programs for everyone.</p>
+</div>
+
+<div class="section-title">
+<h2 data-i18n="title">Our Health Camps &amp; Programs</h2>
+<p data-i18n="subtitle">Choose a program and register to participate.</p>
+</div>
+
+<div class="camp-container">
+
+<div class="camp-card">
+<img src="/consulation.jpeg" alt="Doctor Consultation">
+<h3 data-i18n="doctor">Doctor Consultation</h3>
+<p data-i18n="doctorDesc">Get medical advice and guidance from qualified doctors.</p>
+<a href="/register" class="btn" data-i18n="button">Register Now</a>
+</div>
+
+<div class="camp-card">
+<img src="/free%20checkup.jpeg" alt="Free Health Screening">
+<h3 data-i18n="screening">Free Health Screening</h3>
+<p data-i18n="screeningDesc">Basic health examinations to monitor your health.</p>
+<a href="/register" class="btn" data-i18n="button">Register Now</a>
+</div>
+
+<div class="camp-card">
+<img src="/dermat.jpeg" alt="Dermatology Care">
+<h3 data-i18n="skin">Dermatology Care</h3>
+<p data-i18n="skinDesc">Get guidance and consultations for healthy skin.</p>
+<a href="/register" class="btn" data-i18n="button">Register Now</a>
+</div>
+
+<div class="camp-card">
+<img src="/dental.jpeg" alt="Dental Care">
+<h3 data-i18n="dental">Dental Care</h3>
+<p data-i18n="dentalDesc">Dental examinations and guidance for better oral health.</p>
+<a href="/register" class="btn" data-i18n="button">Register Now</a>
+</div>
+
+<div class="camp-card">
+<img src="/women%20wellness.jpeg" alt="Women's Care">
+<h3 data-i18n="women">Women's Care</h3>
+<p data-i18n="womenDesc">Healthcare awareness and wellness support for women.</p>
+<a href="/register" class="btn" data-i18n="button">Register Now</a>
+</div>
+
+<div class="camp-card">
+<img src="/yoga%20program.jpeg" alt="Yoga and Mindfulness Sessions">
+<h3 data-i18n="yoga">Yoga &amp; Mindfulness Sessions</h3>
+<p data-i18n="yogaDesc">Yoga, meditation and mindfulness activities for all age groups.</p>
+<a href="/register" class="btn" data-i18n="button">Register Now</a>
+</div>
+
+</div>
+
+<footer>
+<p data-i18n="footer1">© 2026 HealthCare+ | Smart Community Health Camp Management System</p>
+<p data-i18n="footer2">Making Healthcare Accessible to Everyone</p>
+</footer>
+
+<script>
+const translations = {
+
+en:{
+home:"Home",camps:"Health Camps",register:"Register",admin:"Admin",
+heading:"Explore Our Health Camps",
+intro:"Discover healthcare services and wellness programs for everyone.",
+title:"Our Health Camps & Programs",
+subtitle:"Choose a program and register to participate.",
+doctor:"Doctor Consultation",
+doctorDesc:"Get medical advice and guidance from qualified doctors.",
+screening:"Free Health Screening",
+screeningDesc:"Basic health examinations to monitor your health.",
+skin:"Dermatology Care",
+skinDesc:"Get guidance and consultations for healthy skin.",
+dental:"Dental Care",
+dentalDesc:"Dental examinations and guidance for better oral health.",
+women:"Women's Care",
+womenDesc:"Healthcare awareness and wellness support for women.",
+yoga:"Yoga & Mindfulness Sessions",
+yogaDesc:"Yoga, meditation and mindfulness activities for all age groups.",
+button:"Register Now",
+footer1:"© 2026 HealthCare+ | Smart Community Health Camp Management System",
+footer2:"Making Healthcare Accessible to Everyone"
+},
+
+kn:{
+home:"ಮುಖಪುಟ",camps:"ಆರೋಗ್ಯ ಶಿಬಿರಗಳು",register:"ನೋಂದಣಿ",admin:"ನಿರ್ವಾಹಕ",
+heading:"ನಮ್ಮ ಆರೋಗ್ಯ ಶಿಬಿರಗಳನ್ನು ಅನ್ವೇಷಿಸಿ",
+intro:"ಎಲ್ಲರಿಗಾಗಿ ಆರೋಗ್ಯ ಸೇವೆಗಳು ಮತ್ತು ಕ್ಷೇಮ ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ತಿಳಿಯಿರಿ.",
+title:"ನಮ್ಮ ಆರೋಗ್ಯ ಶಿಬಿರಗಳು ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳು",
+subtitle:"ಕಾರ್ಯಕ್ರಮವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ ಭಾಗವಹಿಸಲು ನೋಂದಾಯಿಸಿ.",
+doctor:"ವೈದ್ಯರ ಸಮಾಲೋಚನೆ",
+doctorDesc:"ಅರ್ಹ ವೈದ್ಯರಿಂದ ವೈದ್ಯಕೀಯ ಸಲಹೆ ಮತ್ತು ಮಾರ್ಗದರ್ಶನ ಪಡೆಯಿರಿ.",
+screening:"ಉಚಿತ ಆರೋಗ್ಯ ತಪಾಸಣೆ",
+screeningDesc:"ನಿಮ್ಮ ಆರೋಗ್ಯವನ್ನು ಪರಿಶೀಲಿಸಲು ಮೂಲಭೂತ ಆರೋಗ್ಯ ಪರೀಕ್ಷೆಗಳು.",
+skin:"ಚರ್ಮದ ಆರೈಕೆ",
+skinDesc:"ಆರೋಗ್ಯಕರ ಚರ್ಮಕ್ಕಾಗಿ ಸಲಹೆ ಮತ್ತು ಸಮಾಲೋಚನೆ ಪಡೆಯಿರಿ.",
+dental:"ದಂತ ಆರೈಕೆ",
+dentalDesc:"ಉತ್ತಮ ಬಾಯಿಯ ಆರೋಗ್ಯಕ್ಕಾಗಿ ದಂತ ಪರೀಕ್ಷೆ ಮತ್ತು ಮಾರ್ಗದರ್ಶನ.",
+women:"ಮಹಿಳೆಯರ ಆರೈಕೆ",
+womenDesc:"ಮಹಿಳೆಯರಿಗಾಗಿ ಆರೋಗ್ಯ ಜಾಗೃತಿ ಮತ್ತು ಕ್ಷೇಮ ಬೆಂಬಲ.",
+yoga:"ಯೋಗ ಮತ್ತು ಮನಸ್ಸಿನ ಏಕಾಗ್ರತಾ ಅವಧಿಗಳು",
+yogaDesc:"ಎಲ್ಲಾ ವಯಸ್ಸಿನವರಿಗಾಗಿ ಯೋಗ, ಧ್ಯಾನ ಮತ್ತು ಮನಸ್ಸಿನ ಏಕಾಗ್ರತಾ ಚಟುವಟಿಕೆಗಳು.",
+button:"ಈಗ ನೋಂದಾಯಿಸಿ",
+footer1:"© 2026 HealthCare+ | ಸ್ಮಾರ್ಟ್ ಸಮುದಾಯ ಆರೋಗ್ಯ ಶಿಬಿರ ನಿರ್ವಹಣಾ ವ್ಯವಸ್ಥೆ",
+footer2:"ಎಲ್ಲರಿಗೂ ಆರೋಗ್ಯ ಸೇವೆ ಲಭ್ಯವಾಗಿಸುವುದು"
+},
+
+hi:{
+home:"होम",camps:"स्वास्थ्य शिविर",register:"पंजीकरण",admin:"प्रशासक",
+heading:"हमारे स्वास्थ्य शिविरों को देखें",
+intro:"सभी के लिए स्वास्थ्य सेवाओं और कल्याण कार्यक्रमों की जानकारी प्राप्त करें।",
+title:"हमारे स्वास्थ्य शिविर और कार्यक्रम",
+subtitle:"कार्यक्रम चुनें और भाग लेने के लिए पंजीकरण करें।",
+doctor:"डॉक्टर से परामर्श",
+doctorDesc:"योग्य डॉक्टरों से चिकित्सा सलाह और मार्गदर्शन प्राप्त करें।",
+screening:"निःशुल्क स्वास्थ्य जांच",
+screeningDesc:"आपके स्वास्थ्य की निगरानी के लिए बुनियादी स्वास्थ्य जांच।",
+skin:"त्वचा की देखभाल",
+skinDesc:"स्वस्थ त्वचा के लिए सलाह और परामर्श प्राप्त करें।",
+dental:"दंत चिकित्सा",
+dentalDesc:"बेहतर मौखिक स्वास्थ्य के लिए दंत जांच और मार्गदर्शन।",
+women:"महिलाओं की देखभाल",
+womenDesc:"महिलाओं के लिए स्वास्थ्य जागरूकता और कल्याण सहायता।",
+yoga:"योग और माइंडफुलनेस सत्र",
+yogaDesc:"सभी आयु वर्गों के लिए योग, ध्यान और माइंडफुलनेस गतिविधियां।",
+button:"अभी पंजीकरण करें",
+footer1:"© 2026 HealthCare+ | स्मार्ट सामुदायिक स्वास्थ्य शिविर प्रबंधन प्रणाली",
+footer2:"सभी के लिए स्वास्थ्य सेवा सुलभ बनाना"
+}
+
+};
+
+function changeLanguage(language){
+const words=translations[language] || translations.en;
+
+document.querySelectorAll("[data-i18n]").forEach(element=>{
+const key=element.getAttribute("data-i18n");
+if(words[key]) element.textContent=words[key];
+});
+
+document.documentElement.lang=language;
+localStorage.setItem("selectedLanguage",language);
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+const saved=localStorage.getItem("selectedLanguage") || "en";
+document.getElementById("languageSelect").value=saved;
+changeLanguage(saved);
+});
+</script>
+
+</body>
+</html>

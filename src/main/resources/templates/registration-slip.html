@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Slip | HealthCare+</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #eef5ff;
+            color: #183153;
+        }
+
+        .slip {
+            max-width: 650px;
+            margin: 20px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #0756a5;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #667788;
+            margin-bottom: 25px;
+        }
+
+        .success {
+            background: #d8f5df;
+            color: #17652c;
+            padding: 13px;
+            text-align: center;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .details {
+            border: 1px solid #d5e4f5;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .details p {
+            padding: 10px 0;
+            border-bottom: 1px solid #e8eef5;
+            overflow-wrap: anywhere;
+        }
+
+        .details strong {
+            color: #0756a5;
+        }
+
+        .qr-section {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f5f9ff;
+            border-radius: 10px;
+        }
+
+        .qr-section h3 {
+            color: #0756a5;
+        }
+
+        #qrcode {
+            display: flex;
+            justify-content: center;
+            margin: 20px auto;
+        }
+
+        #qrcode img,
+        #qrcode canvas {
+            margin: auto;
+            padding: 8px;
+            background: white;
+        }
+
+        .buttons {
+            display: grid;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .buttons a,
+        .buttons button {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .whatsapp {
+            background: #168b45;
+        }
+
+        .sms {
+            background: #0756a5;
+        }
+
+        .print {
+            background: #536477;
+        }
+
+        .home {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #0756a5;
+            text-decoration: none;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .slip {
+                box-shadow: none;
+            }
+
+            .buttons,
+            .home {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="slip">
+
+    <h1>HealthCare+</h1>
+
+    <p class="subtitle">Health Camp Registration Slip</p>
+
+    <div class="success">
+        Registration completed successfully!
+    </div>
+
+    <div class="details">
+
+        <p><strong>Registration ID:</strong>
+            <span th:text="${registration.id}"></span>
+        </p>
+
+        <p><strong>Patient Name:</strong>
+            <span th:text="${registration.fullName}"></span>
+        </p>
+
+        <p><strong>Email:</strong>
+            <span th:text="${registration.email}"></span>
+        </p>
+
+        <p><strong>Phone:</strong>
+            <span th:text="${registration.phone}"></span>
+        </p>
+
+        <p><strong>Age:</strong>
+            <span th:text="${registration.age}"></span>
+        </p>
+
+        <p><strong>Gender:</strong>
+            <span th:text="${registration.gender}"></span>
+        </p>
+
+        <p><strong>Health Camp:</strong>
+            <span th:text="${registration.campName}"></span>
+        </p>
+
+        <p><strong>Status:</strong>
+            <span th:text="${registration.status}"></span>
+        </p>
+
+    </div>
+
+    <!-- QR CODE -->
+
+    <div class="qr-section">
+
+        <h3>Registration QR Code</h3>
+
+        <p>Scan this QR code to view registration details.</p>
+
+        <div id="qrcode"></div>
+
+        <p>Keep this code for future reference.</p>
+
+    </div>
+
+    <!-- SHARE BUTTONS -->
+
+    <div class="buttons">
+
+        <a href="#" class="whatsapp" onclick="shareWhatsApp(event)">
+            Share via WhatsApp
+        </a>
+
+        <a href="#" class="sms" onclick="shareSMS(event)">
+            Share via SMS
+        </a>
+
+        <button class="print" onclick="window.print()">
+            Print Registration Slip
+        </button>
+
+    </div>
+
+    <a href="/" class="home">Back to Home</a>
+
+</div>
+
+<!-- QR CODE LIBRARY -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script th:inline="javascript">
+
+    const patient = {
+        id: /*[[${registration.id}]]*/ 0,
+        name: /*[[${registration.fullName}]]*/ "",
+        phone: /*[[${registration.phone}]]*/ "",
+        camp: /*[[${registration.campName}]]*/ "",
+        status: /*[[${registration.status}]]*/ ""
+    };
+
+    // QR CODE GENERATION
+
+    const qrDetails =
+        "HealthCare+ Registration\n" +
+        "Registration ID: " + patient.id + "\n" +
+        "Patient: " + patient.name + "\n" +
+        "Health Camp: " + patient.camp + "\n" +
+        "Status: " + patient.status;
+
+    if (typeof QRCode !== "undefined") {
+
+        new QRCode(document.getElementById("qrcode"), {
+            text: qrDetails,
+            width: 180,
+            height: 180,
+            colorDark: "#0756a5",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+    } else {
+        document.getElementById("qrcode").textContent =
+            "QR code library could not load. Please check your internet connection.";
+    }
+
+    // WHATSAPP SHARING
+
+    const message =
+        "HealthCare+ Registration Confirmation\n" +
+        "Registration ID: " + patient.id + "\n" +
+        "Patient Name: " + patient.name + "\n" +
+        "Health Camp: " + patient.camp + "\n" +
+        "Status: " + patient.status + "\n" +
+        "Thank you for registering!";
+
+    function shareWhatsApp(event) {
+
+        event.preventDefault();
+
+        const phone = "91" + patient.phone.replace(/\D/g, "");
+
+        window.open(
+            "https://wa.me/" + phone +
+            "?text=" + encodeURIComponent(message),
+            "_blank"
+        );
+    }
+
+    // SMS SHARING
+
+    function shareSMS(event) {
+
+        event.preventDefault();
+
+        const phone = patient.phone.replace(/\D/g, "");
+        window.location.href =
+            "sms:" + phone + "?body=" + encodeURIComponent(message);
+    }
+
+</script>
+
+</body>
+</html>
