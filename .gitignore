@@ -30,9 +30,11 @@ build/
 !**/src/test/**/build/
 
 ### VS Code ###
-.vscode/
+!.vscode/
+!.vscode/tasks.json
 target/
 .env
 *.log
 .idea/
 .DS_Store
+/data/
