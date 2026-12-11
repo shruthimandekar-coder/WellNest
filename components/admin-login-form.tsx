@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
 export function AdminLoginForm({
@@ -10,6 +11,7 @@ export function AdminLoginForm({
   configured: boolean;
   initialError: boolean;
 }) {
+  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState(initialError ? "Invalid username or password. Please try again." : "");
   const [submitting, setSubmitting] = useState(false);
@@ -34,7 +36,7 @@ export function AdminLoginForm({
         setError(result.error || "Login failed. Please try again.");
         return;
       }
-      window.location.assign("/admin/dashboard");
+      router.push("/admin/dashboard");
     } catch {
       setError("The server could not be reached. Please try again.");
     } finally {

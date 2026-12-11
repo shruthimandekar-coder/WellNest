@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import type { Registration } from "@/lib/registration";
 
 export function AdminDashboard({ initialRegistrations }: { initialRegistrations: Registration[] }) {
+  const router = useRouter();
   const [registrations, setRegistrations] = useState(initialRegistrations);
   const [search, setSearch] = useState("");
   const [error, setError] = useState("");
@@ -64,7 +66,7 @@ export function AdminDashboard({ initialRegistrations }: { initialRegistrations:
       setError("Could not sign out. Please try again.");
       return;
     }
-    window.location.assign("/admin");
+    router.push("/admin");
   }
 
   const count = (status: Registration["status"]) =>

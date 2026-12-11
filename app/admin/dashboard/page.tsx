@@ -3,7 +3,6 @@ import { AdminDashboard } from "@/components/admin-dashboard";
 import { hasSupabaseAdminConfig } from "@/lib/env";
 import { isAdminAuthenticated } from "@/lib/admin-session";
 import { createSupabaseAdminClient } from "@/lib/supabase";
-import type { Registration } from "@/lib/registration";
 
 export const dynamic = "force-dynamic";
 

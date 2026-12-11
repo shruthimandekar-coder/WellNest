@@ -1,18 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import type { Registration } from "@/lib/registration";
 import { useLanguage } from "@/components/language-provider";
 
+function subscribeToLocation(callback: () => void) {
+  window.addEventListener("popstate", callback);
+  return () => window.removeEventListener("popstate", callback);
+}
+
+function getLocationSnapshot() {
+  return window.location.href;
+}
+
+function getServerLocationSnapshot() {
+  return "";
+}
+
 export function RegistrationSlip({ registration }: { registration: Registration }) {
   const { t } = useLanguage();
-  const [slipUrl, setSlipUrl] = useState("");
-
-  useEffect(() => {
-    setSlipUrl(window.location.href);
-  }, []);
+  const slipUrl = useSyncExternalStore(
+    subscribeToLocation,
+    getLocationSnapshot,
+    getServerLocationSnapshot,
+  );
 
   const message = [
     "WellNest Health Camp Registration",

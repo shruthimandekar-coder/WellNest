@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { RegistrationSlip } from "@/components/registration-slip";
 import { hasSupabaseAdminConfig } from "@/lib/env";
 import { createSupabaseAdminClient } from "@/lib/supabase";
-import type { Registration } from "@/lib/registration";
 
 export const dynamic = "force-dynamic";
 

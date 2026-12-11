@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useSyncExternalStore,
+} from "react";
 
 const translations = {
   en: {
@@ -114,28 +121,42 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
+function subscribeToLanguage(callback: () => void) {
+  window.addEventListener("wellnest-language-change", callback);
+  return () => window.removeEventListener("wellnest-language-change", callback);
+}
+
+function getSavedLanguage(): Language {
+  const saved = window.localStorage.getItem("selectedLanguage");
+  return saved === "kn" || saved === "hi" || saved === "en" ? saved : "en";
+}
+
+function getServerLanguage(): Language {
+  return "en";
+}
+
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("en");
+  const language = useSyncExternalStore(
+    subscribeToLanguage,
+    getSavedLanguage,
+    getServerLanguage,
+  );
+  const setLanguage = useCallback((nextLanguage: Language) => {
+    window.localStorage.setItem("selectedLanguage", nextLanguage);
+    window.dispatchEvent(new Event("wellnest-language-change"));
+  }, []);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("selectedLanguage");
-    if (saved === "kn" || saved === "hi" || saved === "en") {
-      setLanguageState(saved);
-      document.documentElement.lang = saved;
-    }
-  }, []);
+    document.documentElement.lang = language;
+  }, [language]);
 
   const value = useMemo<LanguageContextValue>(() => ({
     language,
-    setLanguage(nextLanguage) {
-      setLanguageState(nextLanguage);
-      window.localStorage.setItem("selectedLanguage", nextLanguage);
-      document.documentElement.lang = nextLanguage;
-    },
+    setLanguage,
     t(key) {
       return translations[language][key];
     },
-  }), [language]);
+  }), [language, setLanguage]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { useLanguage } from "@/components/language-provider";
@@ -32,7 +33,7 @@ export function CampCards() {
           <div className="camp-grid">
             {programs.map((program) => (
               <article className="camp-card" key={program.camp}>
-                <img alt={t(program.key)} height="205" src={program.image} width="400" />
+                <Image alt={t(program.key)} height={205} src={program.image} width={400} />
                 <h3>{t(program.key)}</h3>
                 <p>{t(program.description)}</p>
                 <Link className="button" href="/register">{t("registerNow")}</Link>
