@@ -1,17 +1,34 @@
-# Running Smart Health Camp with Supabase
+# WellNest deployment: Vercel + Supabase
 
-Supabase provides the PostgreSQL database used by the Spring Boot application. The local website runs at `http://localhost:8080`.
+The website is a Next.js application hosted on Vercel. Supabase provides PostgreSQL storage; private database operations run on the server and use the service-role key. Do not add a service-role key, admin password, or session secret to client-side code or commit them to Git.
 
-The application no longer uses an embedded/local database. Configure these environment variables for local runs and deployments:
+## Local development
 
-| Variable | Value |
-| --- | --- |
-| `SUPABASE_DB_URL` | `jdbc:postgresql://<host>:<port>/<database>?sslmode=require` from the Supabase database connection settings |
-| `SUPABASE_DB_USERNAME` | The username shown for that connection method |
-| `SUPABASE_DB_PASSWORD` | The database password from Supabase |
+1. Install Node.js 20.9 or later.
+2. Copy `.env.example` to `.env.local`.
+3. Fill in the Supabase project URL, publishable/anon key, service-role key, admin username and password. Set `SESSION_SECRET` to a random value of at least 32 characters. Keep `.env.local` private; it is ignored by Git.
+4. Apply the SQL files in `supabase/migrations` to your Supabase project, in timestamp order. If the `register` table already exists, apply the new `20261211200000_enable_public_registrations.sql` migration to add validation constraints and the anonymous-registration insert policy.
+5. Install dependencies and run the local server:
 
-Use Supabase's **Session pooler** connection details when the host running the app does not support IPv6 (common with hosted services). Keep credentials out of source control. The schema migration is in `supabase/migrations`; the application validates the schema at startup rather than modifying the database automatically.
+   ```sh
+   npm install
+   npm run dev
+   ```
 
-To deploy on Render, connect the repository as a Blueprint using `render.yaml`, then set the three `SUPABASE_DB_*` variables in the service's **Environment** settings. The admin username is `admin`; Render generates `ADMIN_PASSWORD`. For local admin access, set `ADMIN_USERNAME` and `ADMIN_PASSWORD` in the environment. Admin login is unavailable when these values are missing.
+   Open `http://localhost:3000`.
 
-The old local H2 database files, if present, are not used or deleted. Existing data in those files is not copied automatically; migrate any registrations you need before relying on Supabase.
+The `register` table has row-level security enabled. Anonymous users can submit a validated registration but cannot read or modify registrations. Private lookup and admin operations use `SUPABASE_SERVICE_ROLE_KEY` only in server routes and server components.
+
+## Deploy to Vercel
+
+1. Push this repository to GitHub and import it in Vercel. Vercel detects the Next.js app from `package.json`; use the repository root as the project root.
+2. Add the following Project Environment Variables in Vercel for Preview and Production:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` (a Supabase publishable key or legacy anon key)
+   - `SUPABASE_SERVICE_ROLE_KEY` (server-only secret)
+   - `ADMIN_USERNAME`
+   - `ADMIN_PASSWORD`
+   - `SESSION_SECRET` (at least 32 random characters)
+3. Apply the Supabase migrations and redeploy after setting environment variables.
+
+Admin login is available at `/admin`. The dashboard supports registration search, status updates, details, and deletion. Registration slips use an unguessable UUID in their URL; anyone with that link can view the associated slip, so treat it as private.

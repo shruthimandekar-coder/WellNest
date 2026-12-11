@@ -33,7 +33,11 @@ build/
 !.vscode/
 !.vscode/tasks.json
 target/
+.next/
+node_modules/
 .env
+.env.*
+!.env.example
 *.log
 .idea/
 .DS_Store
