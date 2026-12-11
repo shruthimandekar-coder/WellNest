@@ -8,34 +8,13 @@ services:
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: render
-      - key: DB_HOST
-        fromDatabase:
-          name: smart-health-camp-db
-          property: host
-      - key: DB_PORT
-        fromDatabase:
-          name: smart-health-camp-db
-          property: port
-      - key: DB_NAME
-        fromDatabase:
-          name: smart-health-camp-db
-          property: database
-      - key: DB_USERNAME
-        fromDatabase:
-          name: smart-health-camp-db
-          property: user
-      - key: DB_PASSWORD
-        fromDatabase:
-          name: smart-health-camp-db
-          property: password
+      - key: SUPABASE_DB_URL
+        sync: false
+      - key: SUPABASE_DB_USERNAME
+        sync: false
+      - key: SUPABASE_DB_PASSWORD
+        sync: false
       - key: ADMIN_USERNAME
         value: admin
       - key: ADMIN_PASSWORD
         generateValue: true
-
-databases:
-  - name: smart-health-camp-db
-    region: singapore
-    plan: free
-    databaseName: smart_health_camp
-    user: smart_health_camp

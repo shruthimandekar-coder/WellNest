@@ -205,7 +205,8 @@
 
         <p>Scan this QR code to view registration details.</p>
 
-        <div id="qrcode"></div>
+        <img th:src="@{/registration-slip/{token}/qr(token=${registration.accessToken})}"
+             alt="QR code for secure registration slip" width="240" height="240">
 
         <p>Keep this code for future reference.</p>
 
@@ -233,10 +234,6 @@
 
 </div>
 
-<!-- QR CODE LIBRARY -->
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
 <script th:inline="javascript">
 
     const patient = {
@@ -246,31 +243,6 @@
         camp: /*[[${registration.campName}]]*/ "",
         status: /*[[${registration.status}]]*/ ""
     };
-
-    // QR CODE GENERATION
-
-    const qrDetails =
-        "HealthCare+ Registration\n" +
-        "Registration ID: " + patient.id + "\n" +
-        "Patient: " + patient.name + "\n" +
-        "Health Camp: " + patient.camp + "\n" +
-        "Status: " + patient.status;
-
-    if (typeof QRCode !== "undefined") {
-
-        new QRCode(document.getElementById("qrcode"), {
-            text: qrDetails,
-            width: 180,
-            height: 180,
-            colorDark: "#0756a5",
-            colorLight: "#ffffff",
-            correctLevel: QRCode.CorrectLevel.H
-        });
-
-    } else {
-        document.getElementById("qrcode").textContent =
-            "QR code library could not load. Please check your internet connection.";
-    }
 
     // WHATSAPP SHARING
 

@@ -39,8 +39,9 @@
             color: #1e40af;
             padding: 10px 20px;
             border-radius: 6px;
-            text-decoration: none;
             font-weight: bold;
+            border: 0;
+            cursor: pointer;
         }
 
         .logout-btn:hover {
@@ -197,7 +198,9 @@
 
 <header>
     <h1>Smart Health Camp - Admin Dashboard</h1>
-    <a href="/admin" class="logout-btn">Logout</a>
+    <form th:action="@{/admin/logout}" method="post">
+        <button type="submit" class="logout-btn">Logout</button>
+    </form>
 </header>
 
 <div class="container">
@@ -277,7 +280,7 @@
                         </td>
 
                         <td>
-                            <form action="/admin/update-status" method="post">
+                            <form th:action="@{/admin/update-status}" method="post">
 
                                 <input type="hidden"
                                        name="id"
@@ -308,7 +311,7 @@
                         </td>
 
                         <td>
-                            <form action="/admin/delete-patient"
+                            <form th:action="@{/admin/delete-patient}"
                                   method="post"
                                   onsubmit="return confirm('Are you sure you want to delete this registration?');">
 

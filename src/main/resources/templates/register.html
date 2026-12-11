@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -170,49 +169,60 @@
         Registration successful!
     </div>
 
-    <form action="/register" method="post">
+    <form th:action="@{/register}" method="post" th:object="${register}">
 
         <label data-i18n="name">Full Name</label>
-        <input type="text" name="fullName"
+        <input type="text" th:field="*{fullName}"
                required minlength="3" maxlength="60"
-               pattern="[\p{L} ]+"
                data-i18n-placeholder="namePlaceholder"
                placeholder="Enter your full name">
+        <div th:errors="*{fullName}" style="color:#b91c1c;margin-top:6px"></div>
 
         <label data-i18n="email">Email Address</label>
-        <input type="email" name="email"
+        <input type="email" th:field="*{email}"
                required maxlength="100"
                data-i18n-placeholder="emailPlaceholder"
                placeholder="Enter your email">
+        <div th:errors="*{email}" style="color:#b91c1c;margin-top:6px"></div>
 
         <label data-i18n="phone">Phone Number</label>
-        <input type="tel" name="phone"
+        <input type="tel" th:field="*{phone}"
                required pattern="[6-9][0-9]{9}"
                maxlength="10"
                data-i18n-placeholder="phonePlaceholder"
                placeholder="Enter 10-digit phone number">
+        <div th:errors="*{phone}" style="color:#b91c1c;margin-top:6px"></div>
 
         <label data-i18n="age">Age</label>
-        <input type="number" name="age"
+        <input type="number" th:field="*{age}"
                required min="1" max="120"
                data-i18n-placeholder="agePlaceholder"
                placeholder="Enter your age">
+        <div th:errors="*{age}" style="color:#b91c1c;margin-top:6px"></div>
 
         <label data-i18n="gender">Gender</label>
-        <select name="gender" required>
+        <select th:field="*{gender}" required>
             <option value="" data-i18n="selectGender">Select Gender</option>
             <option value="Male" data-i18n="male">Male</option>
             <option value="Female" data-i18n="female">Female</option>
             <option value="Other" data-i18n="other">Other</option>
         </select>
+        <div th:errors="*{gender}" style="color:#b91c1c;margin-top:6px"></div>
 
         <label data-i18n="camp">Select Health Camp</label>
-        <select name="campName" required>
+        <select th:field="*{campName}" required>
             <option value="" data-i18n="selectCamp">Select a Camp</option>
             <option value="General Health Checkup" data-i18n="general">General Health Checkup</option>
             <option value="Eye Checkup Camp" data-i18n="eye">Eye Checkup Camp</option>
             <option value="Blood Donation Camp" data-i18n="blood">Blood Donation Camp</option>
+            <option value="Doctor Consultation" data-i18n="doctor">Doctor Consultation</option>
+            <option value="Free Health Screening" data-i18n="screening">Free Health Screening</option>
+            <option value="Dermatology Care" data-i18n="dermatology">Dermatology Care</option>
+            <option value="Dental Care" data-i18n="dental">Dental Care</option>
+            <option value="Women's Care" data-i18n="women">Women's Care</option>
+            <option value="Yoga and Mindfulness" data-i18n="yoga">Yoga and Mindfulness</option>
         </select>
+        <div th:errors="*{campName}" style="color:#b91c1c;margin-top:6px"></div>
 
         <button type="submit" data-i18n="submit">Register Now</button>
 
@@ -250,6 +260,12 @@ const translations = {
         general: "General Health Checkup",
         eye: "Eye Checkup Camp",
         blood: "Blood Donation Camp",
+        doctor: "Doctor Consultation",
+        screening: "Free Health Screening",
+        dermatology: "Dermatology Care",
+        dental: "Dental Care",
+        women: "Women's Care",
+        yoga: "Yoga and Mindfulness",
         submit: "Register Now",
         footer: "© 2026 HealthCare+ | Your Health, Our Priority"
     },
@@ -279,6 +295,12 @@ const translations = {
         general: "ಸಾಮಾನ್ಯ ಆರೋಗ್ಯ ತಪಾಸಣೆ",
         eye: "ಕಣ್ಣಿನ ತಪಾಸಣೆ ಶಿಬಿರ",
         blood: "ರಕ್ತದಾನ ಶಿಬಿರ",
+        doctor: "ವೈದ್ಯರ ಸಮಾಲೋಚನೆ",
+        screening: "ಉಚಿತ ಆರೋಗ್ಯ ತಪಾಸಣೆ",
+        dermatology: "ಚರ್ಮದ ಆರೈಕೆ",
+        dental: "ದಂತ ಆರೈಕೆ",
+        women: "ಮಹಿಳೆಯರ ಆರೈಕೆ",
+        yoga: "ಯೋಗ ಮತ್ತು ಮನಸ್ಸಿನ ಏಕಾಗ್ರತೆ",
         submit: "ಈಗ ನೋಂದಾಯಿಸಿ",
         footer: "© 2026 HealthCare+ | ನಿಮ್ಮ ಆರೋಗ್ಯ ನಮ್ಮ ಆದ್ಯತೆ"
     },
@@ -308,6 +330,12 @@ const translations = {
         general: "सामान्य स्वास्थ्य जांच",
         eye: "आंखों की जांच शिविर",
         blood: "रक्तदान शिविर",
+        doctor: "डॉक्टर से परामर्श",
+        screening: "निःशुल्क स्वास्थ्य जांच",
+        dermatology: "त्वचा की देखभाल",
+        dental: "दंत चिकित्सा",
+        women: "महिलाओं की देखभाल",
+        yoga: "योग और माइंडफुलनेस",
         submit: "अभी पंजीकरण करें",
         footer: "© 2026 HealthCare+ | आपका स्वास्थ्य हमारी प्राथमिकता"
     }
@@ -343,4 +371,3 @@ document.addEventListener("DOMContentLoaded", function() {
 
 </body>
 </html>
-```

@@ -84,7 +84,6 @@
         }
 
         .error {
-            display: none;
             background: #f8d7da;
             color: #842029;
             padding: 12px;
@@ -110,11 +109,15 @@
     <h2>Admin Login</h2>
     <p>Smart Community Health Camp Management</p>
 
-    <div id="errorMessage" class="error">
+    <div id="errorMessage" class="error" th:if="${param.error}">
         Invalid username or password. Please try again.
     </div>
 
-    <form action="/admin/login" method="post">
+    <div class="error" style="display:block" th:if="${!adminConfigured}">
+        Admin login is not configured. Set ADMIN_USERNAME and ADMIN_PASSWORD in the environment.
+    </div>
+
+    <form th:action="@{/admin/login}" method="post" th:if="${adminConfigured}">
 
         <label>Username</label>
         <input type="text"
@@ -147,17 +150,6 @@
 </div>
 
 <script>
-
-    // Display error when URL contains ?error
-    window.onload = function() {
-
-        const params = new URLSearchParams(window.location.search);
-
-        if (params.has("error")) {
-            document.getElementById("errorMessage").style.display = "block";
-        }
-
-    };
 
     // Show or hide password
     function togglePassword() {
