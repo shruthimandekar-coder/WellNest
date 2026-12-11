@@ -7,7 +7,7 @@ The website is a Next.js application hosted on Vercel. Supabase provides Postgre
 1. Install Node.js 20.9 or later.
 2. Copy `.env.example` to `.env.local`.
 3. Fill in the Supabase project URL, publishable/anon key, service-role key, admin username and password. Set `SESSION_SECRET` to a random value of at least 32 characters. Keep `.env.local` private; it is ignored by Git.
-4. Apply the SQL files in `supabase/migrations` to your Supabase project, in timestamp order. If the `register` table already exists, apply the new `20261211200000_enable_public_registrations.sql` migration to add validation constraints and the anonymous-registration insert policy.
+4. Apply the SQL files in `supabase/migrations` to your Supabase project, in timestamp order. If the `register` table already exists, the `20261211180843_enable_public_registrations.sql` migration adds validation constraints and the anonymous-registration insert policy.
 5. Install dependencies and run the local server:
 
    ```sh
