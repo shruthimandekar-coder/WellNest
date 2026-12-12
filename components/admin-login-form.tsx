@@ -51,7 +51,7 @@ export function AdminLoginForm({
       {error && <p className="alert" role="alert">{error}</p>}
       {!configured ? (
         <p className="alert">
-          Admin login is not configured. Set ADMIN_USERNAME, ADMIN_PASSWORD, and a 32-character SESSION_SECRET.
+          Admin login is not configured. Set ADMIN_PASSWORD and a 32-character SESSION_SECRET.
         </p>
       ) : (
         <form onSubmit={login}>

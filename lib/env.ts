@@ -14,7 +14,6 @@ export function hasSupabaseAdminConfig() {
 
 export function hasAdminConfig() {
   return Boolean(
-    process.env.ADMIN_USERNAME &&
     process.env.ADMIN_PASSWORD &&
     process.env.SESSION_SECRET &&
     process.env.SESSION_SECRET.length >= 32,

@@ -16,7 +16,7 @@ export async function POST(request: Request) {
 
   if (!hasAdminConfig()) {
     return NextResponse.json(
-      { error: "Admin login is not configured. Set ADMIN_USERNAME, ADMIN_PASSWORD, and SESSION_SECRET." },
+      { error: "Admin login is not configured. Set ADMIN_PASSWORD and SESSION_SECRET." },
       { status: 503 },
     );
   }
@@ -34,13 +34,13 @@ export async function POST(request: Request) {
     !("username" in credentials) ||
     !("password" in credentials) ||
     typeof credentials.username !== "string" ||
+    !credentials.username.trim() ||
     typeof credentials.password !== "string"
   ) {
     return NextResponse.json({ error: "Enter a username and password." }, { status: 400 });
   }
 
-  const valid = matchesSecret(credentials.username, process.env.ADMIN_USERNAME!)
-    && matchesSecret(credentials.password, process.env.ADMIN_PASSWORD!);
+  const valid = matchesSecret(credentials.password, process.env.ADMIN_PASSWORD!);
   if (!valid) {
     return NextResponse.json({ error: "Invalid username or password." }, { status: 401 });
   }
