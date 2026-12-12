@@ -1,10 +1,20 @@
 import { NextResponse } from "next/server";
 
 export function requireSameOrigin(request: Request) {
-  const origin = request.headers.get("origin");
+  const originHeader = request.headers.get("origin");
   let allowed = false;
   try {
-    allowed = Boolean(origin) && new URL(origin!).origin === new URL(request.url).origin;
+    if (originHeader) {
+      const origin = new URL(originHeader);
+      const requestUrl = new URL(request.url);
+      const host = request.headers.get("host") || requestUrl.host;
+      const forwardedProtocol = request.headers
+        .get("x-forwarded-proto")
+        ?.split(",")[0]
+        .trim();
+      const protocol = forwardedProtocol || requestUrl.protocol.slice(0, -1);
+      allowed = origin.origin === new URL(`${protocol}://${host}`).origin;
+    }
   } catch {
     allowed = false;
   }

@@ -2,6 +2,7 @@ import "server-only";
 
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/database.types";
+import { getSupabasePublishableKey } from "@/lib/env";
 
 function requiredEnv(name: string): string {
   const value = process.env[name];
@@ -25,9 +26,16 @@ export function createSupabaseAdminClient() {
 }
 
 export function createSupabasePublicClient() {
+  const publishableKey = getSupabasePublishableKey();
+  if (!publishableKey) {
+    throw new Error(
+      "Missing required environment variable: NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (or NEXT_PUBLIC_SUPABASE_ANON_KEY)",
+    );
+  }
+
   return createClient<Database>(
     requiredEnv("NEXT_PUBLIC_SUPABASE_URL"),
-    requiredEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY"),
+    publishableKey,
     {
       auth: {
         autoRefreshToken: false,
