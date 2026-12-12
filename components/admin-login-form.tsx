@@ -54,7 +54,7 @@ export function AdminLoginForm({
           Admin login is not configured. Set ADMIN_PASSWORD and a 32-character SESSION_SECRET.
         </p>
       ) : (
-        <form onSubmit={login}>
+        <form action="/api/admin/login" method="post" onSubmit={login}>
           <div className="field">
             <label htmlFor="username">Username</label>
             <input autoComplete="username" id="username" name="username" required />

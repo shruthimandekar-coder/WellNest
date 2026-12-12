@@ -21,10 +21,26 @@ export async function POST(request: Request) {
     );
   }
 
+  const contentType = request.headers.get("content-type") || "";
+  const isFormSubmission = contentType.includes("application/x-www-form-urlencoded")
+    || contentType.includes("multipart/form-data");
   let credentials: unknown;
   try {
-    credentials = await request.json();
+    if (contentType.includes("application/json")) {
+      credentials = await request.json();
+    } else if (isFormSubmission) {
+      const formData = await request.formData();
+      credentials = {
+        username: formData.get("username"),
+        password: formData.get("password"),
+      };
+    } else {
+      return NextResponse.json({ error: "Unsupported login request." }, { status: 415 });
+    }
   } catch {
+    if (isFormSubmission) {
+      return NextResponse.redirect(new URL("/admin?error", request.url), 303);
+    }
     return NextResponse.json({ error: "Invalid login request." }, { status: 400 });
   }
 
@@ -42,11 +58,17 @@ export async function POST(request: Request) {
 
   const valid = matchesSecret(credentials.password, process.env.ADMIN_PASSWORD!);
   if (!valid) {
+    if (isFormSubmission) {
+      return NextResponse.redirect(new URL("/admin?error", request.url), 303);
+    }
     return NextResponse.json({ error: "Invalid username or password." }, { status: 401 });
   }
 
   const session = await getAdminSession();
   session.isAdmin = true;
   await session.save();
+  if (isFormSubmission) {
+    return NextResponse.redirect(new URL("/admin/dashboard", request.url), 303);
+  }
   return NextResponse.json({ ok: true });
 }
