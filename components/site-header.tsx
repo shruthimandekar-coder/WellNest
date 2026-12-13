@@ -31,6 +31,7 @@ export function SiteHeader() {
           <Link href="/camps">{t("explore")}</Link>
           <Link href="/#about">{t("about")}</Link>
           <Link href="/register">{t("register")}</Link>
+          <Link href="/portal/login">Patient Portal</Link>
           <Link href="/admin">{t("admin")}</Link>
           <label className="sr-only" htmlFor="languageSelect">Select language</label>
           <select

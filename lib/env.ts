@@ -26,3 +26,12 @@ export function hasAdminConfig() {
     process.env.SESSION_SECRET.length >= 32,
   );
 }
+
+export function hasPatientPortalConfig() {
+  return Boolean(
+    hasSupabasePublicConfig() &&
+    hasSupabaseAdminConfig() &&
+    process.env.SESSION_SECRET &&
+    process.env.SESSION_SECRET.length >= 32,
+  );
+}

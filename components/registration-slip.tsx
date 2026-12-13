@@ -51,6 +51,7 @@ export function RegistrationSlip({ registration }: { registration: Registration 
           <p><strong>{t("gender")}</strong><span>{registration.gender}</span></p>
           <p><strong>{t("healthCamp")}</strong><span>{registration.camp_name}</span></p>
           <p><strong>{t("status")}</strong><span>{registration.status}</span></p>
+          <p><strong>Private portal token</strong><span>{registration.access_token}</span></p>
         </div>
         <section className="qr-box">
           <h2>{t("qrTitle")}</h2>
@@ -77,6 +78,12 @@ export function RegistrationSlip({ registration }: { registration: Registration 
         <Link className="button button-secondary" href="/" style={{ width: "100%", marginTop: 14 }}>
           {t("backHome")}
         </Link>
+        <Link className="button button-secondary" href="/portal/login" style={{ width: "100%", marginTop: 10 }}>
+          Link this booking in the Patient Portal
+        </Link>
+        <p className="portal-muted" style={{ textAlign: "center" }}>
+          Sign in, open My appointments, and enter the private token above. Keep it confidential.
+        </p>
       </main>
     </>
   );

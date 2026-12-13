@@ -11,6 +11,7 @@ type RegistrationRow = {
   camp_name: (typeof campNames)[number];
   status: RegistrationStatus;
   access_token: string;
+  patient_id: string | null;
 };
 
 export type Database = {
@@ -18,7 +19,10 @@ export type Database = {
     Tables: {
       register: {
         Row: RegistrationRow;
-        Insert: Omit<RegistrationRow, "id"> & { id?: number };
+        Insert: Omit<RegistrationRow, "id" | "patient_id"> & {
+          id?: number;
+          patient_id?: string | null;
+        };
         Update: Partial<Omit<RegistrationRow, "id">>;
         Relationships: [];
       };
