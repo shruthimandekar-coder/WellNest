@@ -2,9 +2,8 @@ import { NextResponse } from "next/server";
 import { establishPatientSession } from "@/lib/patient-session";
 import { hasPatientPortalConfig } from "@/lib/env";
 import { jsonError, requireSameOrigin } from "@/lib/http";
-import { getPatientEmailRedirectUrl } from "@/lib/patient-auth";
 import { patientSignupSchema } from "@/lib/patient-validation";
-import { createSupabasePublicClient } from "@/lib/supabase";
+import { createSupabaseAdminClient, createSupabasePublicClient } from "@/lib/supabase";
 
 export async function POST(request: Request) {
   const originError = requireSameOrigin(request);
@@ -25,24 +24,32 @@ export async function POST(request: Request) {
     return jsonError(parsed.error.issues[0]?.message || "Check your account details.", 400);
   }
 
-  const { data, error } = await createSupabasePublicClient().auth.signUp({
+  const adminClient = createSupabaseAdminClient();
+  const { error: createError } = await adminClient.auth.admin.createUser({
     email: parsed.data.email,
     password: parsed.data.password,
-    options: {
-      data: { full_name: parsed.data.fullName },
-      emailRedirectTo: getPatientEmailRedirectUrl(request),
-    },
+    email_confirm: true,
+    user_metadata: { full_name: parsed.data.fullName },
   });
 
-  if (error) {
-    console.error("Patient account signup failed:", error.message);
+  if (createError?.code === "email_exists") {
+    return jsonError("An account already exists for this email. Please sign in.", 409);
+  } else if (createError) {
+    console.error("Patient account creation failed:", createError.message);
     return jsonError("The account could not be created. Please check the details and try again.", 400);
   }
 
-  if (data.session && data.user?.email) {
-    await establishPatientSession(data.user);
-    return NextResponse.json({ ok: true });
+  const { data: signedIn, error: signInError } = await createSupabasePublicClient()
+    .auth.signInWithPassword({
+      email: parsed.data.email,
+      password: parsed.data.password,
+    });
+
+  if (signInError || !signedIn.user?.email || !signedIn.session) {
+    console.error("Patient account was created but automatic sign-in failed:", signInError?.message);
+    return jsonError("Your account was created, but sign-in failed. Please sign in.", 503);
   }
 
-  return NextResponse.json({ ok: true, confirmationRequired: true });
+  await establishPatientSession(signedIn.user);
+  return NextResponse.json({ ok: true });
 }

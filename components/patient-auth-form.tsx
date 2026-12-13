@@ -13,15 +13,11 @@ export function PatientAuthForm({
 }) {
   const router = useRouter();
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [confirmationEmail, setConfirmationEmail] = useState("");
-  const [resending, setResending] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
-    setNotice("");
     setSubmitting(true);
 
     const formData = new FormData(event.currentTarget);
@@ -42,15 +38,9 @@ export function PatientAuthForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      const result = await response.json() as { error?: string; confirmationRequired?: boolean };
+      const result = await response.json() as { error?: string };
       if (!response.ok) {
         setError(result.error || "Your request could not be completed.");
-        return;
-      }
-
-      if (result.confirmationRequired) {
-        setConfirmationEmail(String(formData.get("email") || ""));
-        setNotice("Check your email and open the confirmation link. It will sign you in and open your patient dashboard.");
         return;
       }
 
@@ -63,37 +53,6 @@ export function PatientAuthForm({
     }
   }
 
-  async function resendConfirmation(email: string) {
-    setError("");
-    setNotice("");
-    setResending(true);
-    try {
-      const response = await fetch("/api/patient/resend-confirmation", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      const result = await response.json() as { error?: string };
-      if (!response.ok) {
-        setError(result.error || "A confirmation email could not be sent.");
-        return;
-      }
-      setNotice("A new confirmation link has been sent. Check your email.");
-    } catch {
-      setError("The server could not be reached. Please try again.");
-    } finally {
-      setResending(false);
-    }
-  }
-
-  async function resendFromForm(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const email = String(new FormData(form).get("resendEmail") || "");
-    await resendConfirmation(email);
-    form.reset();
-  }
-
   return (
     <main className="patient-auth-shell">
       <Link className="patient-brand" href="/">WellNest</Link>
@@ -102,40 +61,9 @@ export function PatientAuthForm({
       <p className="patient-auth-intro">
         {mode === "login"
           ? "Sign in to view the health camp registrations you have linked to your account."
-          : "Create a secure account to manage your WellNest camp registrations."}
+          : "Create a secure account and sign in immediately, with no confirmation email."}
       </p>
       {error && <p className="alert" role="alert">{error}</p>}
-      {notice && <p className="alert alert-success" role="status">{notice}</p>}
-      {configured && mode === "signup" && confirmationEmail && (
-        <button
-          className="patient-resend-button"
-          disabled={resending}
-          onClick={() => void resendConfirmation(confirmationEmail)}
-          type="button"
-        >
-          {resending ? "Sending..." : "Resend confirmation email"}
-        </button>
-      )}
-      {configured && (
-        <details className="patient-resend-details">
-          <summary>Already signed up? Resend a confirmation link</summary>
-          <form onSubmit={resendFromForm}>
-            <label className="sr-only" htmlFor="resend-confirmation-email">Account email</label>
-            <input
-              autoComplete="email"
-              id="resend-confirmation-email"
-              maxLength={100}
-              name="resendEmail"
-              placeholder="Account email"
-              required
-              type="email"
-            />
-            <button className="button button-secondary" disabled={resending} type="submit">
-              {resending ? "Sending..." : "Send confirmation link"}
-            </button>
-          </form>
-        </details>
-      )}
       {!configured ? (
         <p className="alert" role="alert">
           Patient accounts are not configured. Check the Supabase Auth and server environment settings.
