@@ -9,6 +9,8 @@ export const patientLoginSchema = z.object({
   password: z.string().min(1).max(256),
 });
 
+export const patientEmailSchema = z.object({ email: emailSchema });
+
 export const patientSignupSchema = z.object({
   fullName: z.string().trim().min(3).max(60).regex(/^[\p{L} ]+$/u),
   email: emailSchema,

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getPatientSession } from "@/lib/patient-session";
 import { hasPatientPortalConfig } from "@/lib/env";
 import { jsonError, requireSameOrigin } from "@/lib/http";
+import { getPatientEmailRedirectUrl } from "@/lib/patient-auth";
 import { patientSignupSchema } from "@/lib/patient-validation";
 import { createSupabasePublicClient } from "@/lib/supabase";
 
@@ -27,7 +28,10 @@ export async function POST(request: Request) {
   const { data, error } = await createSupabasePublicClient().auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
-    options: { data: { full_name: parsed.data.fullName } },
+    options: {
+      data: { full_name: parsed.data.fullName },
+      emailRedirectTo: getPatientEmailRedirectUrl(request),
+    },
   });
 
   if (error) {
