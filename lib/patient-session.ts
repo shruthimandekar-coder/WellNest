@@ -11,6 +11,12 @@ export type PatientSession = {
   phone: string;
 };
 
+type AuthenticatedPatient = {
+  id: string;
+  email?: string | null;
+  user_metadata?: Record<string, unknown>;
+};
+
 function sessionOptions(): SessionOptions {
   const password = process.env.SESSION_SECRET;
   if (!password || password.length < 32) {
@@ -32,6 +38,20 @@ function sessionOptions(): SessionOptions {
 
 export async function getPatientSession() {
   return getIronSession<PatientSession>(await cookies(), sessionOptions());
+}
+
+export async function establishPatientSession(user: AuthenticatedPatient) {
+  if (!user.email) throw new Error("An authenticated patient must have an email address.");
+  const session = await getPatientSession();
+  session.userId = user.id;
+  session.email = user.email;
+  session.fullName = typeof user.user_metadata?.full_name === "string"
+    ? user.user_metadata.full_name
+    : "";
+  session.phone = typeof user.user_metadata?.phone === "string"
+    ? user.user_metadata.phone
+    : "";
+  await session.save();
 }
 
 export function hasPatientSession(session: PatientSession) {

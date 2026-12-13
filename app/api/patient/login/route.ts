@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getPatientSession } from "@/lib/patient-session";
+import { establishPatientSession } from "@/lib/patient-session";
 import { hasPatientPortalConfig } from "@/lib/env";
 import { jsonError, requireSameOrigin } from "@/lib/http";
 import { patientLoginSchema } from "@/lib/patient-validation";
@@ -29,15 +29,6 @@ export async function POST(request: Request) {
     return jsonError("Email or password is incorrect. Please try again.", 401);
   }
 
-  const session = await getPatientSession();
-  session.userId = data.user.id;
-  session.email = data.user.email;
-  session.fullName = typeof data.user.user_metadata?.full_name === "string"
-    ? data.user.user_metadata.full_name
-    : "";
-  session.phone = typeof data.user.user_metadata?.phone === "string"
-    ? data.user.user_metadata.phone
-    : "";
-  await session.save();
+  await establishPatientSession(data.user);
   return NextResponse.json({ ok: true });
 }

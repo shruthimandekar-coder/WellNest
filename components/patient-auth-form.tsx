@@ -50,7 +50,7 @@ export function PatientAuthForm({
 
       if (result.confirmationRequired) {
         setConfirmationEmail(String(formData.get("email") || ""));
-        setNotice("Check your email for the confirmation link, then sign in here.");
+        setNotice("Check your email and open the confirmation link. It will sign you in and open your patient dashboard.");
         return;
       }
 

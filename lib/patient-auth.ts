@@ -6,5 +6,5 @@ export function getPatientEmailRedirectUrl(request: Request) {
   const baseUrl = configuredUrl
     || (vercelProductionUrl ? `https://${vercelProductionUrl}` : request.url);
 
-  return new URL("/portal/login", baseUrl).toString();
+  return new URL("/portal/auth/callback", baseUrl).toString();
 }

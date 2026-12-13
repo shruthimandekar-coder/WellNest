@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getPatientSession } from "@/lib/patient-session";
+import { establishPatientSession } from "@/lib/patient-session";
 import { hasPatientPortalConfig } from "@/lib/env";
 import { jsonError, requireSameOrigin } from "@/lib/http";
 import { getPatientEmailRedirectUrl } from "@/lib/patient-auth";
@@ -40,12 +40,7 @@ export async function POST(request: Request) {
   }
 
   if (data.session && data.user?.email) {
-    const session = await getPatientSession();
-    session.userId = data.user.id;
-    session.email = data.user.email;
-    session.fullName = parsed.data.fullName;
-    session.phone = "";
-    await session.save();
+    await establishPatientSession(data.user);
     return NextResponse.json({ ok: true });
   }
 
